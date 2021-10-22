@@ -109,3 +109,7 @@ view.findViewById(R.id.tv_start).setOnClickListener(v -> alertDialog.dismiss());
 
 
 ###混淆文件
+
+###生命周期
+
+onNewIntent
