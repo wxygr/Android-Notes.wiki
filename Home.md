@@ -70,9 +70,21 @@ res文件夹下新建font文件夹，将文件夹放到里面
 android:fontFamily="@font/robotolight.ttf"
 
 AlertDialog
-默认样式
+默认样式（通过builder来实现）
 AlertDialog.Builder builder = new AlertDialog.Builder(activity);
-                    builder.setMessage(activity.getString(R.string.connect_wifi_dialog_tips, wifiResult.getSsid()))
-                            .setPositiveButton(R.string.connect_wifi_dialog_confirm, (dialog, which) -> {
-                            }).setNegativeButton(R.string.connect_wifi_dialog_confirm, null);
-                    builder.show();
+builder.setMessage(activity.getString(R.string.connect_wifi_dialog_tips, wifiResult.getSsid()))
+       .setPositiveButton(R.string.connect_wifi_dialog_confirm, (dialog, which) -> {
+            dialog.dismiss();
+       })
+       .setNegativeButton(R.string.cancel, null);
+builder.show();
+
+自定义样式（需要通过builder.create创建AlertDialog 来实现）
+//CustomTipsDialogTheme设置背景透明，才能显示出layout中诸如圆角的布局
+androidx.appcompat.app.AlertDialog.Builder builder = new androidx.appcompat.app.AlertDialog.Builder(getActivity(), R.style.CustomTipsDialogTheme);
+View view = View.inflate(getContext(), R.layout.dialog_scan_tips, null);
+builder.setView(view);
+androidx.appcompat.app.AlertDialog alertDialog = builder.create();
+alertDialog.show();
+alertDialog.setCanceledOnTouchOutside(false);
+view.findViewById(R.id.tv_start).setOnClickListener(v -> alertDialog.dismiss());
