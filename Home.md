@@ -135,4 +135,5 @@ onNewIntent
 注册回调方法名 setStateChangeListener
 
 popupwindow
+Android5 手机点击popupwindow外面，popupwindow不消失
 https://stackoverflow.com/questions/12232724/popupwindow-dismiss-when-clicked-outside
