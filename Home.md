@@ -107,6 +107,18 @@ view.findViewById(R.id.tv_start).setOnClickListener(v -> alertDialog.dismiss());
 6、状态栏、toolbar、ActionMode
 
 
+7、下拉框
+<Spinner
+        style="@style/SpinnerTheme"
+        android:id="@+id/spinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="start"
+        android:popupBackground="#fffafafa"
+        android:spinnerMode="dropdown" />
+
+
 
 ###混淆文件
 
