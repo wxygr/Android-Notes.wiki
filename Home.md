@@ -113,3 +113,11 @@ view.findViewById(R.id.tv_start).setOnClickListener(v -> alertDialog.dismiss());
 ###生命周期
 
 onNewIntent
+
+
+###规则
+
+回调命名规则
+接口名  StateChangeListener
+抽象方法名 onStateChanged
+注册回调方法名 setStateChangeListener
