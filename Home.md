@@ -54,4 +54,25 @@ defaultConfig {
         setProperty("archivesBaseName", "$versionName-$versionCode")
     }
 
-### 
+### UI
+
+toolbar添加阴影
+android:elevation="10dp"
+
+设置字体样式
+代码中
+assets文件夹下新建font文件夹，将字体样式放入该文件夹下
+Typeface type = Typeface.createFromAsset(mContext.getAssets(), "font/robotolight.ttf");
+view.setTypeface(type);
+
+静态设置
+res文件夹下新建font文件夹，将文件夹放到里面
+android:fontFamily="@font/robotolight.ttf"
+
+AlertDialog
+默认样式
+AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+                    builder.setMessage(activity.getString(R.string.connect_wifi_dialog_tips, wifiResult.getSsid()))
+                            .setPositiveButton(R.string.connect_wifi_dialog_confirm, (dialog, which) -> {
+                            }).setNegativeButton(R.string.connect_wifi_dialog_confirm, null);
+                    builder.show();
