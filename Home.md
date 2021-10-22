@@ -56,10 +56,20 @@ defaultConfig {
 
 ### UI
 
-toolbar添加阴影
+1、toolbar添加阴影
 android:elevation="10dp"
 
-设置字体样式
+2、虚线边框，drawable下创建shape文件
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="8dp"/>
+    <stroke android:dashWidth="10px"
+        android:dashGap="10px"
+        android:color="#979797"
+        android:width="1dp"/>
+</shape>
+
+3、设置字体样式
 代码中
 assets文件夹下新建font文件夹，将字体样式放入该文件夹下
 Typeface type = Typeface.createFromAsset(mContext.getAssets(), "font/robotolight.ttf");
@@ -69,7 +79,7 @@ view.setTypeface(type);
 res文件夹下新建font文件夹，将文件夹放到里面
 android:fontFamily="@font/robotolight.ttf"
 
-AlertDialog
+4、AlertDialog
 默认样式（通过builder来实现）
 AlertDialog.Builder builder = new AlertDialog.Builder(activity);
 builder.setMessage(activity.getString(R.string.connect_wifi_dialog_tips, wifiResult.getSsid()))
@@ -88,3 +98,5 @@ androidx.appcompat.app.AlertDialog alertDialog = builder.create();
 alertDialog.show();
 alertDialog.setCanceledOnTouchOutside(false);
 view.findViewById(R.id.tv_start).setOnClickListener(v -> alertDialog.dismiss());
+
+###混淆文件
