@@ -133,3 +133,6 @@ onNewIntent
 接口名  StateChangeListener
 抽象方法名 onStateChanged
 注册回调方法名 setStateChangeListener
+
+popupwindow
+https://stackoverflow.com/questions/12232724/popupwindow-dismiss-when-clicked-outside
