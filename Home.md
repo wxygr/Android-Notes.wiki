@@ -30,19 +30,24 @@ gradlew bundleDebug
 gradlew bundleRelease
 
 3、
-
 aab生成apks文件
+
 java -jar bundletool-all-1.8.1.jar build-apks --bundle=D:\dir\app-release.aab --output=D:\dir\xxx.apks --ks=xxx.keystore --ks-pass=pass:xxx --ks-key-alias=xxx --key-pass=pass:xxx
 
 安装apks
+
 java -jar bundletool-all-1.8.1.jar install-apks --apks=D:\dir\xxx.apks
+
 或者
+
 java -jar bundletool-all-1.8.1.jar install-apks --apks=D:\dir\xxx.apks --adb=E:\dir\adb.exe
 
 获取手机配置的json文件
+
 java -jar bundletool-all-1.8.1.jar get-device-spec --output=D:\dir\device.json --adb=E:\dir\adb.exe
 
 根据手机配置生成相应的apk
+
 java -jar bundletool-all-1.8.1.jar extract-apks --apks=D:\dir\xxx.apks  --output-dir=D:\dir\Release --device-spec=D:\dir\device.json
 
 java -jar bundletool-all-1.8.1.jar build-apks --bundle=dir\app-release.aab --output=dir\xxx.apks --mode=universal --ks=dir\xxx.keystore --ks-pass=pass:xxx --ks-key-alias=xxx --key-pass=pass:xxx
@@ -51,7 +56,8 @@ java -jar bundletool-all-1.8.1.jar build-apks --bundle=dir\app-release.aab --out
 重命名aab文件
 
 app的build.gradle文件
-defaultConfig {
+
+    defaultConfig {
         ……
         setProperty("archivesBaseName", "$versionName-$versionCode")
     }
@@ -71,22 +77,31 @@ android:elevation="10dp"
         android:width="1dp"/>
 </shape>
 
-3、设置字体样式
+3、设置字体
 
 代码中
+
 assets文件夹下新建font文件夹，将字体样式放入该文件夹下
 Typeface type = Typeface.createFromAsset(mContext.getAssets(), "font/robotolight.ttf");
 view.setTypeface(type);
 
 静态设置
+
 res文件夹下新建font文件夹，将文件夹放到里面
 android:fontFamily="@font/robotolight.ttf"
 
+4、代码中设置字体样式
 
-4、主题样式
+    private SpannableString getComposeString(String itemText) {
+        SpannableString spanableInfo = new SpannableString(itemText);
+        int end = itemText.length();
+        spanableInfo.setSpan(new ForegroundColorSpan(Color.BLACK), 0, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return spanableInfo;
+    }
+5、主题样式
 
 
-5、状态栏、toolbar、ActionMode
+6、状态栏、toolbar、ActionMode
 
 Action Bar是Android 3.0引入的导航栏功能，然而到5.0的时候，又推出了ToolBar，实际上这两个可以理解为同一个东西，ToolBar是对ActionBar的升级，使用起来也基本是一样的。只是因为ActionBar在实际使用过程中的各种问题，才推出了ToolBar来接替ActionBar。ActionBar通常翻译为操作栏，而到了ToolBar则翻译为工具栏，这里我们统称为工具栏。
 
