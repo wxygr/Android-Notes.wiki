@@ -83,13 +83,36 @@ res文件夹下新建font文件夹，将文件夹放到里面
 android:fontFamily="@font/robotolight.ttf"
 
 
-5、主题样式
+4、主题样式
 
 
-6、状态栏、toolbar、ActionMode
+5、状态栏、toolbar、ActionMode
 
 Action Bar是Android 3.0引入的导航栏功能，然而到5.0的时候，又推出了ToolBar，实际上这两个可以理解为同一个东西，ToolBar是对ActionBar的升级，使用起来也基本是一样的。只是因为ActionBar在实际使用过程中的各种问题，才推出了ToolBar来接替ActionBar。ActionBar通常翻译为操作栏，而到了ToolBar则翻译为工具栏，这里我们统称为工具栏。
 
+在应用清单中，将 <application> 元素设置为使用 appcompat 的其中一个 NoActionBar 主题背景。使用其中一个主题背景可以防止应用使用原生 ActionBar 类提供应用栏。
+
+    <application android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        android:layout_height="wrap_content"
+        android:background="@color/color_transparent"
+        android:minHeight="?attr/actionBarSize"
+        app:title=" "
+        app:titleTextAppearance="@style/ActionBar.TitleText"
+        app:theme="@style/AppActionBarTheme">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:textStyle="bold"
+            android:textSize="20sp" />
+    </androidx.appcompat.widget.Toolbar>
 
 7、下拉框
 <Spinner
