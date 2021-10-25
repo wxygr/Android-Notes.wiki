@@ -82,31 +82,13 @@ view.setTypeface(type);
 res文件夹下新建font文件夹，将文件夹放到里面
 android:fontFamily="@font/robotolight.ttf"
 
-4、AlertDialog
-
-默认样式（通过builder来实现）
-AlertDialog.Builder builder = new AlertDialog.Builder(activity);
-builder.setMessage(activity.getString(R.string.connect_wifi_dialog_tips, wifiResult.getSsid()))
-       .setPositiveButton(R.string.connect_wifi_dialog_confirm, (dialog, which) -> {
-            dialog.dismiss();
-       })
-       .setNegativeButton(R.string.cancel, null);
-builder.show();
-
-自定义样式（需要通过builder.create创建AlertDialog 来实现）
-//CustomTipsDialogTheme设置背景透明，才能显示出layout中诸如圆角的布局
-androidx.appcompat.app.AlertDialog.Builder builder = new androidx.appcompat.app.AlertDialog.Builder(getActivity(), R.style.CustomTipsDialogTheme);
-View view = View.inflate(getContext(), R.layout.dialog_scan_tips, null);
-builder.setView(view);
-androidx.appcompat.app.AlertDialog alertDialog = builder.create();
-alertDialog.show();
-alertDialog.setCanceledOnTouchOutside(false);
-view.findViewById(R.id.tv_start).setOnClickListener(v -> alertDialog.dismiss());
 
 5、主题样式
 
 
 6、状态栏、toolbar、ActionMode
+
+Action Bar是Android 3.0引入的导航栏功能，然而到5.0的时候，又推出了ToolBar，实际上这两个可以理解为同一个东西，ToolBar是对ActionBar的升级，使用起来也基本是一样的。只是因为ActionBar在实际使用过程中的各种问题，才推出了ToolBar来接替ActionBar。ActionBar通常翻译为操作栏，而到了ToolBar则翻译为工具栏，这里我们统称为工具栏。
 
 
 7、下拉框
@@ -217,3 +199,24 @@ Android 5 手机点击popupwindow外面，popupwindow不消失
 
             }
         });
+
+3、AlertDialog
+
+默认样式（通过builder来实现）
+AlertDialog.Builder builder = new AlertDialog.Builder(activity);
+builder.setMessage(activity.getString(R.string.connect_wifi_dialog_tips, wifiResult.getSsid()))
+       .setPositiveButton(R.string.connect_wifi_dialog_confirm, (dialog, which) -> {
+            dialog.dismiss();
+       })
+       .setNegativeButton(R.string.cancel, null);
+builder.show();
+
+自定义样式（需要通过builder.create创建AlertDialog 来实现）
+//CustomTipsDialogTheme设置背景透明，才能显示出layout中诸如圆角的布局
+androidx.appcompat.app.AlertDialog.Builder builder = new androidx.appcompat.app.AlertDialog.Builder(getActivity(), R.style.CustomTipsDialogTheme);
+View view = View.inflate(getContext(), R.layout.dialog_scan_tips, null);
+builder.setView(view);
+androidx.appcompat.app.AlertDialog alertDialog = builder.create();
+alertDialog.show();
+alertDialog.setCanceledOnTouchOutside(false);
+view.findViewById(R.id.tv_start).setOnClickListener(v -> alertDialog.dismiss());
