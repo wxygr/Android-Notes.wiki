@@ -122,20 +122,98 @@ view.findViewById(R.id.tv_start).setOnClickListener(v -> alertDialog.dismiss());
 
 
 
-###混淆文件
+### 混淆文件
+混淆类：keywords.txt
 
-###生命周期
+混淆包名：packagekeywords.txt
+
+### 生命周期
 
 onNewIntent
 
 
-###规则
+### 规则
 
 回调命名规则
 接口名  StateChangeListener
 抽象方法名 onStateChanged
 注册回调方法名 setStateChangeListener
 
-popupwindow
-Android5 手机点击popupwindow外面，popupwindow不消失
-https://stackoverflow.com/questions/12232724/popupwindow-dismiss-when-clicked-outside
+### 控件
+1、popupwindow
+
+使用方法
+
+        final View popupView = View.inflate(getContext(), R.layout.popup_required_field, null);
+        int width = LinearLayout.LayoutParams.WRAP_CONTENT;
+        int height = LinearLayout.LayoutParams.WRAP_CONTENT;
+        final PopupWindow popupWindow = new PopupWindow(popupView, width, height, true);
+        popupWindow.setBackgroundDrawable(new BitmapDrawable());
+        popupWindow.setOutsideTouchable(true);
+        popupWindow.setTouchInterceptor((v, event) -> {
+            if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                popupWindow.dismiss();
+                return true;
+            }
+            return false;
+        });
+        popupWindow.showAsDropDown(anchorView, 0, 0);
+
+问题：
+
+Android 5 手机点击popupwindow外面，popupwindow不消失
+
+5.0以下的系统在创建popup的时候会根据你是否通过调用popup的setBackgroundDrawable(Drawable background)方法来判断是否把你的popup放到一个PopupViewContainer里面，如果没有设置mBackground，那么就不会有PopupViewContainer的对象被创建，那么PopupWindow就不能监听到点击触摸事件。
+解决方法：
+
+    popupWindow.setBackgroundDrawable(new BitmapDrawable());
+    popupWindow.setOutsideTouchable(true);
+    popupWindow.setTouchInterceptor((v, event) -> {
+    if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+       popupWindow.dismiss();
+       return true;
+    }
+    return false;
+    });
+
+2、下拉框Spinner
+
+布局文件
+
+<Spinner
+        android:id="@+id/spinner_wifi_type"
+        android:layout_width="match_parent"
+        android:layout_height="24dp"
+        android:layout_marginTop="12dp"
+        android:background="@null"
+        android:gravity="start"
+        android:popupBackground="#fffafafa"
+        android:spinnerMode="dropdown"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/et_wifi_pwd" />
+
+代码中
+
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(getActivity(), R.array.wifi_type, R.layout.item_wifi_type_default);
+        adapter.setDropDownViewResource(R.layout.item_wifi_type_drop_down);
+        mTypeSp.setAdapter(adapter);
+        mTypeSp.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                mCurrentWifiTypePos = position;
+                if (mPwdEdit != null) {
+                    if (position == 2) {
+                        mPwdEdit.setText(null);
+                        mPwdEdit.setVisibility(View.GONE);
+                        mPwdEmptyIndicatorView.setVisibility(View.GONE);
+                    } else {
+                        mPwdEdit.setVisibility(View.VISIBLE);
+                    }
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+
+            }
+        });
