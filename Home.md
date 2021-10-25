@@ -45,6 +45,8 @@ java -jar bundletool-all-1.8.1.jar get-device-spec --output=D:\dir\device.json -
 根据手机配置生成相应的apk
 java -jar bundletool-all-1.8.1.jar extract-apks --apks=D:\dir\xxx.apks  --output-dir=D:\dir\Release --device-spec=D:\dir\device.json
 
+java -jar bundletool-all-1.8.1.jar build-apks --bundle=dir\app-release.aab --output=dir\xxx.apks --mode=universal --ks=dir\xxx.keystore --ks-pass=pass:xxx --ks-key-alias=xxx --key-pass=pass:xxx
+
 
 重命名aab文件
 
