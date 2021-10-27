@@ -5,29 +5,20 @@ https://developer.android.com/studio/command-line/bundletool#extract_apks
 
 1、app的build.gradle中禁用优化（可选）：
 
-   android {
-
-    ......
-
-    bundle {
-
-           density {
-
-               enableSplit true
-
-           }
-
-           abi {
-
-               enableSplit true
-
-           }
-
-           language {
-               enableSplit true
-           }
-       }
-   }
+    android {
+       ......
+       bundle {
+          density {
+            enableSplit true
+          }
+          abi {
+            enableSplit true
+          }
+          language {
+            enableSplit true
+          }
+        }
+    }
 
 
 2、命令行打包：生成aab包
