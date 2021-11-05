@@ -148,6 +148,9 @@ Action Bar是Android 3.0引入的导航栏功能，然而到5.0的时候，又�
 (@xxxRes int xxxResId)-----R.xxx.xxx
 
 
+9、MenuItem
+iconTint：icon的着色，设置可点击和不可点击时的颜色
+
 ### 混淆文件
 混淆类：keywords.txt
 
@@ -280,3 +283,9 @@ Toast其他改动：1.禁止后台自定义 Toast 2.text toast 不允许自定�
 https://github.com/Tencent/MMKV/blob/master/README_CN.md
 
 https://juejin.cn/post/6985530735973105701
+
+
+### 其他
+
+* fragment之间的切换
+自定义PagerAdapter继承FragmentStateAdapter，将所有的fragment放在数组或集合中传过去。
