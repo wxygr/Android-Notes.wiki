@@ -140,6 +140,12 @@ Action Bar是Android 3.0引入的导航栏功能，然而到5.0的时候，又�
         android:popupBackground="#fffafafa"
         android:spinnerMode="dropdown" />
 
+8、有关res资源文件中的注解
+(@LayoutRes int resource)-----R.layout.main
+(@StringRes int textResId)-----R.string.text
+(@DrawableRes int imgResId)-----R.drawable.ic_icon
+(@ColorRes int colorResId)-----R.color.color_black
+(@xxxRes int xxxResId)-----R.xxx.xxx
 
 
 ### 混淆文件
