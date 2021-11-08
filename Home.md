@@ -195,15 +195,8 @@ Android 5 手机点击popupwindow外面，popupwindow不消失
 5.0以下的系统在创建popup的时候会根据你是否通过调用popup的setBackgroundDrawable(Drawable background)方法来判断是否把你的popup放到一个PopupViewContainer里面，如果没有设置mBackground，那么就不会有PopupViewContainer的对象被创建，那么PopupWindow就不能监听到点击触摸事件。
 解决方法：
 
-    popupWindow.setBackgroundDrawable(new BitmapDrawable());
+    popupWindow.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
     popupWindow.setOutsideTouchable(true);
-    popupWindow.setTouchInterceptor((v, event) -> {
-    if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
-       popupWindow.dismiss();
-       return true;
-    }
-    return false;
-    });
 
 2、下拉框Spinner
 
