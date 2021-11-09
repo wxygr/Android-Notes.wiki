@@ -310,3 +310,7 @@ https://juejin.cn/post/6985530735973105701
         <item name="android:textColor">?android:textColorSecondary</item>
         <item name="textAllCaps">false</item>
     </style>
+    
+点击时代波纹颜色：
+     app:tabRippleColor="@color/tab_pressed"
+
