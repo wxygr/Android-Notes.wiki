@@ -282,3 +282,31 @@ https://juejin.cn/post/6985530735973105701
 
 * fragment之间的切换
 自定义PagerAdapter继承FragmentStateAdapter，将所有的fragment放在数组或集合中传过去。
+
+
+* TabLayout点使用
+
+        ViewPager2 viewPager = findViewById(R.id.vp2_container);
+        TabLayout mainTab = findViewById(R.id.main_tab);
+        ScanQRFragment scanQRFragment = ScanQRFragment.newInstance();
+        CreateQRFragment createQRFragment = CreateQRFragment.newInstance();
+        Fragment[] fragments = new Fragment[]{scanQRFragment, createQRFragment};
+        int[] tabTitleRes = new int[]{R.string.tab_scan, R.string.tab_create};
+        MainPagerAdapter mainPagerAdapter = new MainPagerAdapter(this, fragments);
+        viewPager.setAdapter(mainPagerAdapter);
+        new TabLayoutMediator(mainTab, viewPager, (tab, position) -> tab.setText(tabTitleRes[position])).attach();
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/main_tab"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_alignParentBottom="true"
+        android:background="@color/primary"
+        app:tabTextColor="@color/white"
+        app:tabTextAppearance="@style/MyTabTextAppearance"/>
+
+    <style name="MyTabTextAppearance" parent="TextAppearance.Design.Tab">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">?android:textColorSecondary</item>
+        <item name="textAllCaps">false</item>
+    </style>
