@@ -261,16 +261,6 @@ Android 5 手机点击popupwindow外面，popupwindow不消失
 Toast设置位置在Android11上不起作用，在Android11上：text toast 不允许自定义，调用 setGravity 和 setMargin 方法将不进行任何操作。如果想使用自定义的 toast ，需要调用 setView() 方法，但是setView() 方法被标记弃用。
 Toast其他改动：1.禁止后台自定义 Toast 2.text toast 不允许自定义 3.setView() 被弃用  4.新增 Toast.Callback 回调（通知 Toast 显示和隐藏）
 
-* 下拉框
-<Spinner
-        style="@style/SpinnerTheme"
-        android:id="@+id/spinner"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:gravity="start"
-        android:popupBackground="#fffafafa"
-        android:spinnerMode="dropdown" />
 
 
 ### 框架
