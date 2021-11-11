@@ -290,14 +290,14 @@ https://juejin.cn/post/6985530735973105701
         viewPager.setAdapter(mainPagerAdapter);
         new TabLayoutMediator(mainTab, viewPager, (tab, position) -> tab.setText(tabTitleRes[position])).attach();
 
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/main_tab"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_alignParentBottom="true"
-        android:background="@color/primary"
-        app:tabTextColor="@color/white"
-        app:tabTextAppearance="@style/MyTabTextAppearance"/>
+      `<com.google.android.material.tabs.TabLayout`
+          `android:id="@+id/main_tab"`
+          `android:layout_width="match_parent"`
+          `android:layout_height="56dp"`
+          `android:layout_alignParentBottom="true"`
+          `android:background="@color/primary"`
+          `app:tabTextColor="@color/white"`
+          `app:tabTextAppearance="@style/MyTabTextAppearance"/>`
 
     <style name="MyTabTextAppearance" parent="TextAppearance.Design.Tab">
         <item name="android:textSize">14sp</item>
