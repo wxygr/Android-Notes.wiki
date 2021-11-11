@@ -129,16 +129,6 @@ Action Bar是Android 3.0引入的导航栏功能，然而到5.0的时候，又�
             android:textSize="20sp" />
     </androidx.appcompat.widget.Toolbar>
 
-7、下拉框
-<Spinner
-        style="@style/SpinnerTheme"
-        android:id="@+id/spinner"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:gravity="start"
-        android:popupBackground="#fffafafa"
-        android:spinnerMode="dropdown" />
 
 8、有关res资源文件中的注解
 (@LayoutRes int resource)-----R.layout.main
@@ -150,6 +140,9 @@ Action Bar是Android 3.0引入的导航栏功能，然而到5.0的时候，又�
 
 9、MenuItem
 iconTint：icon的着色，设置可点击和不可点击时的颜色
+
+* 桌面角标
+关于某些机型安装app后在桌面的logo右上角会默认显示通知个数，一般情况下这是系统的默认行为，app需要授予通知权限，即允许显示通知。另外，还与通知的样式有关，经过测试，如果是自定义样式的通知不会在app的右上角显示通知个数提示，需要系统默认样式通知，同时需要设置通知的icon， title， content三个属性。另外右上角角标受android版本以及机型的限制。另外，角标不消失的原因是通知是和前台service绑定，作为常驻通知。
 
 ### 混淆文件
 混淆类：keywords.txt
@@ -268,6 +261,17 @@ Android 5 手机点击popupwindow外面，popupwindow不消失
 Toast设置位置在Android11上不起作用，在Android11上：text toast 不允许自定义，调用 setGravity 和 setMargin 方法将不进行任何操作。如果想使用自定义的 toast ，需要调用 setView() 方法，但是setView() 方法被标记弃用。
 Toast其他改动：1.禁止后台自定义 Toast 2.text toast 不允许自定义 3.setView() 被弃用  4.新增 Toast.Callback 回调（通知 Toast 显示和隐藏）
 
+* 下拉框
+<Spinner
+        style="@style/SpinnerTheme"
+        android:id="@+id/spinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="start"
+        android:popupBackground="#fffafafa"
+        android:spinnerMode="dropdown" />
+
 
 ### 框架
 
@@ -311,6 +315,6 @@ https://juejin.cn/post/6985530735973105701
         <item name="textAllCaps">false</item>
     </style>
     
-点击时代波纹颜色：
+点击时的波纹颜色：
      app:tabRippleColor="@color/tab_pressed"
 
