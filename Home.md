@@ -142,6 +142,7 @@ Action Bar是Android 3.0引入的导航栏功能，然而到5.0的时候，又�
 iconTint：icon的着色，设置可点击和不可点击时的颜色
 
 9、动态设置布局中的drawable
+
 `setCompoundDrawables：调用该方法前必须先给Drawable设置setBounds(x,y,width,height)，否则drawable不显示。`
 `Drawable myImage = ResourcesCompat.getDrawable(getResources(), R.drawable.ic_icon, null);`
 `myImage.setBounds(1, 1, 100, 100);`
