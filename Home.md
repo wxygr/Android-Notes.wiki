@@ -143,12 +143,13 @@ iconTint：icon的着色，设置可点击和不可点击时的颜色
 
 9、动态设置布局中的drawable
 
-`setCompoundDrawables：调用该方法前必须先给Drawable设置setBounds(x,y,width,height)，否则drawable不显示。`
-`Drawable myImage = ResourcesCompat.getDrawable(getResources(), R.drawable.ic_icon, null);`
-`myImage.setBounds(1, 1, 100, 100);`
-`textView.setCompoundDrawables(null, myImage, null, null);`
-`setCompoundDrawablesWithIntrinsicBounds：该方法调用前不需要给Drawable设置setBounds`
-`textView.setCompoundDrawables(null, ResourcesCompat.getDrawable(getResources(), R.drawable.ic_icon, null), null, null);`
+    setCompoundDrawables：调用该方法前必须先给Drawable设置setBounds(x,y,width,height)，否则drawable不显示。
+    Drawable myImage = ResourcesCompat.getDrawable(getResources(), R.drawable.ic_icon, null);
+    myImage.setBounds(1, 1, 100, 100);
+    textView.setCompoundDrawables(null, myImage, null, null);
+
+    setCompoundDrawablesWithIntrinsicBounds：该方法调用前不需要给Drawable设置setBounds
+    textView.setCompoundDrawables(null, ResourcesCompat.getDrawable(getResources(), R.drawable.ic_icon, null), null, null);
 
 
 * 桌面角标
@@ -191,9 +192,7 @@ onNewIntent
         });
         popupWindow.showAsDropDown(anchorView, 0, 0);
 
-问题：
-
-Android 5 手机点击popupwindow外面，popupwindow不消失
+问题：Android 5 手机点击popupwindow外面，popupwindow不消失
 
 5.0以下的系统在创建popup的时候会根据你是否通过调用popup的setBackgroundDrawable(Drawable background)方法来判断是否把你的popup放到一个PopupViewContainer里面，如果没有设置mBackground，那么就不会有PopupViewContainer的对象被创建，那么PopupWindow就不能监听到点击触摸事件。
 解决方法：
