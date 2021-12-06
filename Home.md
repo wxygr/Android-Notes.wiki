@@ -130,7 +130,7 @@ Action Bar是Android 3.0引入的导航栏功能，然而到5.0的时候，又�
     </androidx.appcompat.widget.Toolbar>
 
 
-8、有关res资源文件中的注解
+7、有关res资源文件中的注解
 (@LayoutRes int resource)-----R.layout.main
 (@StringRes int textResId)-----R.string.text
 (@DrawableRes int imgResId)-----R.drawable.ic_icon
@@ -138,8 +138,17 @@ Action Bar是Android 3.0引入的导航栏功能，然而到5.0的时候，又�
 (@xxxRes int xxxResId)-----R.xxx.xxx
 
 
-9、MenuItem
+8、MenuItem
 iconTint：icon的着色，设置可点击和不可点击时的颜色
+
+9、动态设置布局中的drawable
+`setCompoundDrawables：调用该方法前必须先给Drawable设置setBounds(x,y,width,height)，否则drawable不显示。`
+`Drawable myImage = ResourcesCompat.getDrawable(getResources(), R.drawable.ic_icon, null);`
+`myImage.setBounds(1, 1, 100, 100);`
+`textView.setCompoundDrawables(null, myImage, null, null);`
+`setCompoundDrawablesWithIntrinsicBounds：该方法调用前不需要给Drawable设置setBounds`
+`textView.setCompoundDrawables(null, ResourcesCompat.getDrawable(getResources(), R.drawable.ic_icon, null), null, null);`
+
 
 * 桌面角标
 关于某些机型安装app后在桌面的logo右上角会默认显示通知个数，一般情况下这是系统的默认行为，app需要授予通知权限，即允许显示通知。另外，还与通知的样式有关，经过测试，如果是自定义样式的通知不会在app的右上角显示通知个数提示，需要系统默认样式通知，同时需要设置通知的icon， title， content三个属性。另外右上角角标受android版本以及机型的限制。另外，角标不消失的原因是通知是和前台service绑定，作为常驻通知。
