@@ -68,13 +68,14 @@ app的build.gradle文件
 android:elevation="10dp"
 
 2、虚线边框，drawable下创建shape文件
+
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <corners android:radius="8dp"/>
-    <stroke android:dashWidth="10px"
-        android:dashGap="10px"
+    <stroke android:dashWidth="10px"  dashWidth:线段的长度
+        android:dashGap="10px"  dashGap：线段之间的间隔
         android:color="#979797"
-        android:width="1dp"/>
+        android:width="1dp"/>  width:线段的粗细
 </shape>
 
 3、设置字体
