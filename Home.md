@@ -23,11 +23,9 @@ https://developer.android.com/studio/command-line/bundletool#extract_apks
 
 2、命令行打包：生成aab包
 
-// debug 包构建
-gradlew bundleDebug
+debug 包构建：gradlew bundleDebug
  
-// release 构建
-gradlew bundleRelease
+release 构建：gradlew bundleRelease
 
 3、
 aab生成apks文件
