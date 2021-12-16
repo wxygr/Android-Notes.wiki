@@ -32,15 +32,15 @@ gradlew bundleRelease
 3、
 aab生成apks文件
 
-java -jar bundletool-all-1.8.1.jar build-apks --bundle=D:\dir\app-release.aab --output=D:\dir\xxx.apks --ks=xxx.keystore --ks-pass=pass:xxx --ks-key-alias=xxx --key-pass=pass:xxx
+java -jar bundletool-all-1.8.1.jar build-apks --bundle=[AabSourcePath] --output=[ApksTargetPath] --ks=xxx.keystore --ks-pass=pass:xxx --ks-key-alias=xxx --key-pass=pass:xxx
 
 安装apks
 
-java -jar bundletool-all-1.8.1.jar install-apks --apks=D:\dir\xxx.apks
+java -jar bundletool-all-1.8.1.jar install-apks --apks=[ApksPath]
 
 或者
 
-java -jar bundletool-all-1.8.1.jar install-apks --apks=D:\dir\xxx.apks --adb=E:\dir\adb.exe
+java -jar bundletool-all-1.8.1.jar install-apks --apks=[ApksPath] --adb=[AdbPath]
 
 获取手机配置的json文件
 
@@ -48,12 +48,18 @@ java -jar bundletool-all-1.8.1.jar get-device-spec --output=D:\dir\device.json -
 
 根据手机配置生成相应的apk
 
-java -jar bundletool-all-1.8.1.jar extract-apks --apks=D:\dir\xxx.apks  --output-dir=D:\dir\Release --device-spec=D:\dir\device.json
+java -jar bundletool-all-1.8.1.jar extract-apks --apks=[ApksSourcePath]  --output-dir=D:\dir\Release --device-spec=D:\dir\device.json
 
-java -jar bundletool-all-1.8.1.jar build-apks --bundle=dir\app-release.aab --output=dir\xxx.apks --mode=universal --ks=dir\xxx.keystore --ks-pass=pass:xxx --ks-key-alias=xxx --key-pass=pass:xxx
+或者
+
+java -jar bundletool-all-1.8.1.jar build-apks --bundle=[AabSourcePath] --output=[ApksTargetPath] --mode=universal --ks=dir\xxx.keystore --ks-pass=pass:xxx --ks-key-alias=xxx --key-pass=pass:xxx
+
+安装多个apk
+
+adb install-multiple dir\base-en.apk dir\base-master.apk dir\base-xxhdpi.apk
 
 
-重命名aab文件
+打包时重命名aab文件
 
 app的build.gradle文件
 
