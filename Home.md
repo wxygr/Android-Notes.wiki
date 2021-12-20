@@ -303,6 +303,26 @@ https://github.com/Tencent/MMKV/blob/master/README_CN.md
 https://juejin.cn/post/6985530735973105701
 
 
+### AndroidStudio
+
+build 主要包含一些在编译时自动生成的文件。
+
+gradle 这个目录下包含了gradle wrapper的配置文件，使用gradle wrapper的放肆不需要提前将gradle下载好，而是会自动根据本地的缓存情况决定是否需要联网下载gradle。Android studio默认没有启用gradle wrapper的方式，如果需要打开，可以点击Android studio 导航栏-->file-->Settings-->Build，Execution，Deployment-->Gradle，进行配置更改。
+
+.gitignore 这个文件是用来将指定的目录或文件排除在版本控制之外的。
+
+gradle.properties这个文件是全局的gradle配置文件，在这里配置的属性将会影响到项目中所有的gradle编译脚本。
+
+gradlew和gradlew.bat这两个文件是用来在命令行界面中执行gradle命令的，其中前者是在Linux或Mac系统中使用的，后者是在Windows中使用的。
+
+MyApplication.iml  iml文件是所有intelliJ IDEA项目都会自定生成的一个文件（Android studio是基于IntelliJ IDEA开发的），用于标识这是一个intelliJ IDEA项目。
+
+local.properties 这个文件用于指定本机中的Android SDK路径，通常内容都是自动生成的。
+
+settings.gradle 用于指定项目中所有引入的模块。
+
+
+
 ### 其他
 
 * fragment之间的切换
