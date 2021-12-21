@@ -305,6 +305,8 @@ https://juejin.cn/post/6985530735973105701
 
 ### AndroidStudio
 
+- 相关文件夹的作用
+
 build 主要包含一些在编译时自动生成的文件。
 
 gradle 这个目录下包含了gradle wrapper的配置文件，使用gradle wrapper的放肆不需要提前将gradle下载好，而是会自动根据本地的缓存情况决定是否需要联网下载gradle。Android studio默认没有启用gradle wrapper的方式，如果需要打开，可以点击Android studio 导航栏-->file-->Settings-->Build，Execution，Deployment-->Gradle，进行配置更改。
@@ -321,6 +323,17 @@ local.properties 这个文件用于指定本机中的Android SDK路径，通常�
 
 settings.gradle 用于指定项目中所有引入的模块。
 
+- .gitignore文件
+
+https://cloud.tencent.com/developer/article/1037418
+
+https://www.toptal.com/developers/gitignore/api/androidstudio
+
+- 导入moudle
+
+1、File->New->Import Moudle，导入moudle后settings.gradle文件中会添加   include ':[moudleName]'
+2、moudle中的build.gradle，将首行apply plugin: 'com.android.application' 改为依赖moudle  apply plugin: 'com.android.library'，并删除applicationId
+3、要想在主moudle中能够调用到moudle中的代码，需要在主moudle的app层级的build.gradle的依赖中添加implementation project(':[moudleName]')
 
 
 ### 其他
