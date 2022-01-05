@@ -292,7 +292,10 @@ fitCenter：按比例进行缩放，直到一个方向已经适应，居中心�
 fitStart：按比例进行缩放，直到一个方向已经适应，居左上角显示。
 fitEnd：按比例进行缩放，直到一个方向已经适应，居右下角显示。
 
+* 控制EditText中输入一行
+singleLine属性已过时，官网推荐搭配使用inputType和maxLines两个属性。
 
+* 键盘中回车键的行为：imeOptions
 
 ### 框架
 
