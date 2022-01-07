@@ -292,8 +292,20 @@ fitCenter：按比例进行缩放，直到一个方向已经适应，居中心�
 fitStart：按比例进行缩放，直到一个方向已经适应，居左上角显示。
 fitEnd：按比例进行缩放，直到一个方向已经适应，居右下角显示。
 
-* 控制EditText中输入一行
+* EditText
+控制EditText中输入一行
 singleLine属性已过时，官网推荐搭配使用inputType和maxLines两个属性。
+
+* TextView
+行间距
+android:lineSpacingExtra = "10dp"：表示行间距值
+android:lineSpacingMultiplier = "1.2" 设置行间距的倍数
+这两个属性可以同时使用，同时使用时会先增加android:lineSpacingMultiplier设置的倍数，再加上android:lineSpacingExtra设置的额外间距
+代码中使用setLineSpacing 
+
+字间距
+一般会用android:textScaleX可以设置文字间距，但是它是控制字体水平方向的缩放，即水平方向放大。并不是咱们所需要的字间距的放大
+
 
 * 键盘中回车键的行为：imeOptions
 
