@@ -346,14 +346,6 @@ https://www.toptal.com/developers/gitignore/api/androidstudio
 
 https://www.cnblogs.com/kevingrace/p/5690241.html
 
-- 导入moudle
-
-1、File->New->Import Moudle，导入moudle后settings.gradle文件中会添加   include ':[moudleName]'
-
-2、moudle中的build.gradle，将首行apply plugin: 'com.android.application' 改为依赖moudle  apply plugin: 'com.android.library'，并删除applicationId
-
-3、要想在主moudle中能够调用到moudle中的代码，需要在主moudle的app层级的build.gradle的依赖中添加implementation project(':[moudleName]')
-
 
 ### 其他
 
