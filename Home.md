@@ -279,18 +279,21 @@ Toast其他改动：1.禁止后台自定义 Toast 2.text toast 不允许自定�
 
 * ImageView的scaleType
 保持原图大小：
-matrix：原图从ImageView的左上角开始绘制，不会进行缩放，超出ImageView的部分裁剪掉。
-center：原图从ImageView的中心点开始绘制，不会进行缩放，超出ImageView的部分裁剪掉。
+
+    matrix：原图从ImageView的左上角开始绘制，不会进行缩放，超出ImageView的部分裁剪掉。
+    center：原图从ImageView的中心点开始绘制，不会进行缩放，超出ImageView的部分裁剪掉。
 
 填充整个ImageView：
-centerCrop：在中心点按比例缩放，填充整个ImageView，超出部分进行裁剪。
-fitXY：拉伸图片直到填充整个ImageView，不保持原比例。
+
+    centerCrop：在中心点按比例缩放，填充整个ImageView，超出部分进行裁剪。
+    fitXY：拉伸图片直到填充整个ImageView，不保持原比例。
 
 其他：
-centerInside：当图片大于ImageView，按比例缩小，直到一个方向已经适应；当图片小于ImageView，则直接居中显示，不做其他处理。
-fitCenter：按比例进行缩放，直到一个方向已经适应，居中心显示。
-fitStart：按比例进行缩放，直到一个方向已经适应，居左上角显示。
-fitEnd：按比例进行缩放，直到一个方向已经适应，居右下角显示。
+
+    centerInside：当图片大于ImageView，按比例缩小，直到一个方向已经适应；当图片小于ImageView，则直接居中显示，不做其他处理。
+    fitCenter：按比例进行缩放，直到一个方向已经适应，居中心显示。
+    fitStart：按比例进行缩放，直到一个方向已经适应，居左上角显示。
+    fitEnd：按比例进行缩放，直到一个方向已经适应，居右下角显示。
 
 * EditText
 控制EditText中输入一行
